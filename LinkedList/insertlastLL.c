@@ -5,12 +5,12 @@ struct node
 {
     int data;
     struct node *next;
-}*p = NULL;
+}*p = NULL, *last;
 
 void create(int a[], int n)
 {
     int i;
-    struct node *t, *last;
+    struct node *t;
     p = (struct node *)malloc(sizeof(struct node));
     p->data = a[0];
     p->next = NULL;
@@ -31,6 +31,15 @@ void insertLast(int x)
      struct node *t;
      t->data = x;
      t->next = NULL;
+     if(p == NULL)
+     {
+        p = last = t;
+     }
+     else
+     {
+        last->next = t;
+        last = t;
+     }
 }
 
 
@@ -47,6 +56,6 @@ void main()
 {
     int a[] = {10,32,4,5,67,54};
     create(a,6);
-    // insertLL(4,56);
+    insertLast(7);
     recDisp(p);
 }
