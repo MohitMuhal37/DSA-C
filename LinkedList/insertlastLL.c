@@ -29,6 +29,7 @@ void create(int a[], int n)
 void insertLast(int x)
 {
      struct node *t;
+     t = (struct node *)malloc(sizeof(struct node));
      t->data = x;
      t->next = NULL;
      if(p == NULL)
