@@ -60,9 +60,9 @@ void recursiveDisp(struct node *p) {
 int main() {
     int a[] = {10,20,90,40,50};
     createNode(a,5);
-    display(first);
-    printf("\n Maximum Element is => %d ",maximum(first));
-    printf("\n%d ",sum(first));
+    // display(first);
+    // printf("\n Maximum Element is => %d ",maximum(first));
+    // printf("\n%d ",sum(first));
     recursiveDisp(first);
     return 0;
 }

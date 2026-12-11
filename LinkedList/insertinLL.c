@@ -5,16 +5,16 @@ struct node
 {
     int data;
     struct node *next;
-}*p = NULL;
+}*first = NULL;
 
 void create(int a[], int n)
 {
     int i;
     struct node *t, *last;
-    p = (struct node *)malloc(sizeof(struct node));
-    p->data = a[0];
-    p->next = NULL;
-    last = p;
+    first = (struct node *)malloc(sizeof(struct node));
+    first->data = a[0];
+    first->next = NULL;
+    last = first;
 
     for(i = 1; i < n; i++)
     {
@@ -26,32 +26,6 @@ void create(int a[], int n)
     }
 }
 
-int insertLL(int pos, int element)
-{
-    struct node *v, *n;
-    if(pos == 0)
-    {
-        v = (struct node *)malloc(sizeof(struct node)); 
-        v->data = element;
-        v->next = p;
-        p=v;
-    }
-    else if(pos > 0)
-    {
-        n = p;
-        for(int i = 0; i < pos-1 && n; i++)
-        {
-            p = p -> next;
-        }
-        if(p)
-        {
-            v = (struct node *)malloc(sizeof(struct node)); 
-            v->data = element;
-            v->next = p->next;
-            p->next = v;
-        }
-    }
-}
 
 
 void recDisp(struct node *p)
@@ -63,10 +37,28 @@ void recDisp(struct node *p)
     }
 }
 
+void createLL(struct node *p, int index, int value) {
+    int i;
+    struct node *t;
+    t = (struct node *)malloc(sizeof(struct node));
+    t->data = value;
+    if(index == 0) {
+        t->next = first;
+        first = t;
+    }else if(index > 0) {
+        p = first;
+        for(i = 0; i < index-1; i++) {
+            p = p->next;
+        }
+        t->next = p->next;
+        p->next = t;
+    }
+}
+
 void main()
 {
     int a[] = {10,32,4,5,67,54};
     create(a,6);
-    // insertLL(4,56);
-    recDisp(p);
+    createLL(first,6,60);
+    recDisp(first);
 }
