@@ -5,16 +5,16 @@ struct node
 {
     int data;
     struct node *next;
-}*p = NULL;
+}*first = NULL;
 
 void create(int a[], int n)
 {
     int i;
     struct node *t, *last;
-    p = (struct node *)malloc(sizeof(struct node));
-    p->data = a[0];
-    p->next = NULL;
-    last = p;
+    first = (struct node *)malloc(sizeof(struct node));
+    first->data = a[0];
+    first->next = NULL;
+    last = first;
 
     for(i = 1; i < n; i++)
     {
@@ -34,32 +34,21 @@ void disp(struct node *p)
     }
 }
 
-void sortLL(struct node *p, int x){
-    int first;
+void sortLL(struct node *p, int value) {
     struct node *t, *q = NULL;
-    t = (struct node*)malloc(sizeof(struct node));
-    t->data = x;
-    t->next = NULL;
-    if(first == NULL){
-        first = t;
-    }else{
-        while(p && p->data<x){
-            q=p;
-            p=p->next;
-        }
-        if(p==first)
-        {
-            t->next=first;
-            first=t;
-        }else{
-            t->next = q->next;
-            q->next = t;
-        }
-    }
+    t = (struct node *)malloc(sizeof(struct node));
+    t->data = value;
+    while(p && p->data < value) {
+         q = p;
+         p = p->next;
+    } 
+    t->next = q->next;
+    q->next = t;  
 }
 
 void main(){
     int a[] = {2,5,7,18,25};
     create(a,5);
-    disp(p);
+    sortLL(first,15);
+    disp(first);
 }
