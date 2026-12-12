@@ -1,6 +1,10 @@
 #include<stdio.h>
 #include<stdlib.h>
 
+struct node1{
+    char c;
+    int data;
+};
 struct node {
     int data;
     struct node *next;
@@ -53,5 +57,7 @@ int main() {
     create(a,5);
     removeDuplicate(first);
     display(first);
+    struct node1 av;
+    printf("\n size is => %d ",sizeof(av));
     return 0;
 }
