@@ -48,11 +48,24 @@ void reverseLL(struct node *p, int b[] ,int n) {
     }
 }
 
+// reversrLinks
+void reverseLinks(struct node *p) {
+        struct node *q = NULL, *r = NULL;
+        while(p != NULL) {
+            r = q;
+            q = p;
+            p = p->next;
+            q->next = r;
+        }
+        first = q;
+}
+
 int main() {
     int a[] = {10,20,30,40,50};
     int b[5];
     create(a,5);
     reverseLL(first,b,5);
+    reverseLinks(first);
     display(first);
     return 0;
 }
