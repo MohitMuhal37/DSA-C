@@ -55,9 +55,10 @@ void removeDuplicate(struct node *p) {
 int main() {
     int a[] = {10,20,20,30,10};
     create(a,5);
+    int b;
     removeDuplicate(first);
     display(first);
-    struct node1 av;
+    struct node av;
     printf("\n size is => %d ",sizeof(av));
     return 0;
 }
