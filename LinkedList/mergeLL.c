@@ -39,6 +39,35 @@ void createSecond(int b[], int n) {
     } 
 }
 
+// merge function
+void merge(struct node *p, struct node *q) {
+    struct node *last;
+    if(p->data < q->data) {
+        third = last = p;
+        p = p->next;
+        third->next = NULL;
+    }else {
+        third = last = q;
+        q = q->next;
+        third->next = NULL;
+    }
+    while(p && q) {
+        if(p->data < q->data){
+            last->next = p;
+            last = p;
+            p = p->next;
+            last->next = NULL;
+        }else {
+            last->next = q;
+            last = q;
+            q = q->next;
+            last->next = NULL;
+        }     
+    }
+    if(p)last->next = p;
+    if(q)last->next = q;
+}
+
 // void display
 void display(struct node *p) {
     while(p != NULL) {
@@ -49,13 +78,9 @@ void display(struct node *p) {
 int main() {
     int a[] = {10,20,30,40,50};
     int b[] = {5,15,25,49,98};
-    printf("First Node\n");
     createFirst(a,5);
-    display(first);
-    printf("\n");
-    printf("Second Node\n");
     createSecond(b,5);
-    display(second);
-    printf("\n");
+    merge(first,second);
+    display(first);
     return 0;
 }
