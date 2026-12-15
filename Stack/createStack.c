@@ -63,7 +63,7 @@ int main() {
     push(&st, 50);
 
     display(st);
-    pop(&st);
-    display(st);
-    peek(st,3);
+    // pop(&st);
+    // display(st);
+    // peek(st,3);
 }
