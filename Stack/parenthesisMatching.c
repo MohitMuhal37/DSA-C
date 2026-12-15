@@ -57,7 +57,7 @@ int isBalance(char *exp) {
 }
 
 int main() {
-    char *str = "{((a+b] * (c-d))}";
+    char *str = "{[((a+b] * (c-d))}";
     printf("%d ", isBalance(str));
     return 0;
 }
