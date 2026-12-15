@@ -55,6 +55,19 @@ int pop(struct node *p) {
     return x;
 }
 
+int peek(struct node *p,int pos) {
+    int x = -1;
+    int i;
+    p = top;
+    for(i = 0; p != NULL && i < pos-1; i++) {
+        p = p->next;
+    }
+    if(p != NULL) {
+        return p->data;
+    }
+        return x;
+}
+
 int main() {
     int a[7] = {1,2,3,4,5,6,7};
     create(a,7);
@@ -70,5 +83,7 @@ int main() {
     printf("%d",pop(top));
     printf("\n");
     display(top);
+    printf("\n");
+    printf("%d",peek(top,5));
     return 0;
 }
