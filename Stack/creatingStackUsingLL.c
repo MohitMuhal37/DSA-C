@@ -25,14 +25,50 @@ void create(int a[],int n) {
 
 void display(struct node *p) {
      if(p != NULL) {
-        display(p->next);
         printf("%d ",p->data);
+        display(p->next);
      }
 }
 
+void push(int value) {
+    struct node *temp;
+    temp = (struct node*)malloc(sizeof(struct node));
+    if(temp == NULL){
+        printf("stack is Overflow");
+    }else {
+        temp->data = value;
+        temp->next = top;
+        top = temp;
+    }
+}
+
+int pop(struct node *p) {
+    p = top;
+    int x = -1;
+    if(top == NULL) {
+        printf("stack is Underflow");
+    }else {
+        top = top->next;
+        x = p->data;
+        free(p);
+    }
+    return x;
+}
+
 int main() {
-    int a[] = {10,20,30,40,50};
-    create(a,5);
+    int a[7] = {1,2,3,4,5,6,7};
+    create(a,7);
+    push(10);
+    push(20);
+    push(30);
+    push(40);
+    push(50);
+    push(60);
+    push(70);
+    display(top);
+    printf("\n");
+    printf("%d",pop(top));
+    printf("\n");
     display(top);
     return 0;
 }
