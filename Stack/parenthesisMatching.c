@@ -41,9 +41,9 @@ char pop() {
 int isBalance(char *exp) {
     int i;
     for(i = 0; exp[i] != '\0'; i++) {
-        if(exp[i] == '(') {
+        if(exp[i] == '{' || exp[i] == '[' || exp[i] == '(') {
             push(exp[i]);
-        }else if(exp[i] == ')') {
+        }else if(exp[i] == '}' || exp[i] == ']' || exp[i] == ')') {
             if(top == NULL) {
                 return 0;
             }
@@ -57,7 +57,7 @@ int isBalance(char *exp) {
 }
 
 int main() {
-    char *str = "((a+b) * (c-d)";
+    char *str = "{((a+b) * (c-d))}";
     printf("%d ", isBalance(str));
     return 0;
 }
