@@ -8,7 +8,7 @@ struct queue {
     int *Q;
 };
 
-void create(struct queue *q) {
+void create(struct queue *q,int n) {
     printf("Enter the size of Queue = ");
     scanf("%d ",&q->size);
     q->Q = (int *)malloc(q->size*sizeof(int));
@@ -23,11 +23,10 @@ void enqueue(struct queue *q, int x) {
         q->Q[q->rear] = x;
     }
 }
-int dequeue() {
-    struct queue *q;
+int dequeue(struct queue *q) {
     int x = -1;
-    if(q->rear == q->front) {
-        printf("Queue is Empty");
+    if(q->front == q->rear) {
+        printf("Queue is Empty\n");
     }else {
         q->front++;
         x = q->Q[q->front];
@@ -44,12 +43,15 @@ void display(struct queue q) {
 
 int main() {
     struct queue q;
-    create(&q);
+    create(&q,5);
     enqueue(&q,10);
     enqueue(&q,20);
     enqueue(&q,30);
     enqueue(&q,40);
     display(q);
     printf("\n");
-    printf("%d ",dequeue());
+    printf("%d ",dequeue(&q));
+    printf("\n");
+    display(q);
+    return 0;
 }
