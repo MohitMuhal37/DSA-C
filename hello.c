@@ -2,7 +2,6 @@
 int main()
 {
   int a[] = {10,20,30};
-  printf("=> %d",a[100]);
   // taking printf as an identifier
   // scanf("%d",a);
   // printf("%d",&a);
