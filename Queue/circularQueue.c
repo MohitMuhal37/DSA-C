@@ -25,6 +25,17 @@ void enqueue(struct queue *q, int val) {
     }
 }
 
+int dequeue(struct queue *q) {
+    int x = -1;
+    if(q->rear == q->front) {
+        printf("Queue is empty\n");
+    }else {
+        q->front = (q->front+1) % q->size;
+        x = q->Q[q->front];
+    }
+    return x;
+}
+
 void display(struct queue q) {
     for(int i = q.front+1; i <= q.rear; i++) {
         printf("%d ",q.Q[i]);
@@ -39,7 +50,9 @@ int main() {
     enqueue(&q,20);
     enqueue(&q,30);
     enqueue(&q,40);
-    enqueue(&q,50);
+    display(q);
+    printf("\n");
+    printf("deleted value is = %d\n& the remaining values are = ",dequeue(&q));
     display(q);
     return 0;
 }
