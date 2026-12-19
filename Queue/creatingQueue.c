@@ -24,16 +24,6 @@ void enqueue(struct queue *q, int x) {
     }
 }
 
-int denqueue(struct queue *q) {
-    int x = -1;
-    if(q->front == q->rear) {
-        printf("Queue is Empty\n");
-    }else {
-        x = q->Q[q->rear];
-        q->rear--;
-    }
-    return x;
-}
 
 int dequeue(struct queue *q) {
     int x = -1;
@@ -44,14 +34,6 @@ int dequeue(struct queue *q) {
         x = q->Q[q->front];
     }
     return x;
-}
-void dennqueue(struct queue *q,int val) {
-    if(q->front) {
-        printf("Queue is Full\n");
-    }else {
-        q->Q[q->front] = val;
-        q->front--;
-    }
 }
 
 void display(struct queue q) {
