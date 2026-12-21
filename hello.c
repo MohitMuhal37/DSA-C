@@ -7,6 +7,5 @@ int main()
   // printf("%d",&a);
   // printf("%d",a);
   int printf = 4; 
-  // scanf("%d",&printf);
     return 0;
 }
