@@ -3,7 +3,7 @@
 #include "queue.h"
 struct node *root = NULL;
 
-void create() {
+void Treecreate() {
     struct node *p, *temp;
     int x;
     struct queue q;
@@ -15,9 +15,39 @@ void create() {
     root->data = x;
     root->lchild = root->rchild = NULL;
     enqueue(&q,root);
+    while(!isEmpty(q)) {
+        p = dequeue(&q);
+        printf("Enter left child");
+        scanf("%d ",&x);
+        if(x == -1) {
+            temp = (struct node*)malloc(sizeof(struct node));
+            temp->data = x;
+            temp->lchild = temp->rchild = NULL;
+            p->lchild=temp;
+            enqueue(&q,temp);
+        }
+        printf("Enter right child");
+        scanf("%d ",&x);
+        if(x == -1) {
+            temp = (struct node*)malloc(sizeof(struct node));
+            temp->data = x;
+            temp->lchild = temp->rchild = NULL;
+            p->rchild=temp;
+            enqueue(&q,temp);
+        }
+    }
 }
 
-int main() {
+void preorder(struct node *p) {
+    if(p) {
+        printf("%d ",p->data);
+        preorder(p->lchild);
+        preorder(p->rchild);
+    }
+} 
 
+int main() {
+    Treecreate();
+    preorder(root);
     return 0;
 }
