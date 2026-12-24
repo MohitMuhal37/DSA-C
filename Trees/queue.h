@@ -1,51 +1,50 @@
-#ifndef QUEUE_H
-#define QUEUE_H
 
-#include<stdio.h>
-#include<stdlib.h>
-
-struct node {
-    struct node *lchild;
-    int data;
-    struct node *rchild;
+#include <stdio.h>
+#include <stdlib.h>
+struct Node
+{
+ struct Node *lchild;
+ int data;
+ struct Node *rchild;
 };
-
-struct queue {
-    int size;
-    int front;
-    int rear;
-    node **Q;
+struct Queue
+{
+ int size;
+ int front;
+ int rear;
+ struct Node **Q;
 };
-
-void create(struct queue *q,int n) {
-    printf("Enter the size of Queue = ");
-    scanf("%d ",&q->size);
-    q->Q = (node **)malloc(q->size*sizeof(node));
-    q->front = q->rear = -1;
+void create(struct Queue *q,int size)
+{
+ q->size=size;
+ q->front=q->rear=0;
+ q->Q=(struct Node **)malloc(q->size*sizeof(struct
+Node *));
 }
-
-void enqueue(struct queue *q, node * x) {
-    if(q->rear == q->size-1) {
-        printf("Queue is full");
-    }else {
-        q->rear++;
-        q->Q[q->rear] = x;
-    }
+void enqueue(struct Queue *q,struct Node *x)
+{
+ if((q->rear+1)%q->size==q->front)
+ printf("Queue is Full");
+ else
+ {
+ q->rear=(q->rear+1)%q->size;
+ q->Q[q->rear]=x;
+ }
 }
+struct Node * dequeue(struct Queue *q)
+{
+ struct Node* x=NULL;
 
-
-node * dequeue(struct queue *q) {
-    node * x = NULL;
-    if(q->front == q->rear) {
-        printf("Queue is Empty\n");
-    }else {
-        q->front++;
-        x = q->Q[q->front];
-    }
-    return x;
+ if(q->front==q->rear)
+ printf("Queue is Empty\n");
+ else
+ {
+ q->front=(q->front+1)%q->size;
+ x=q->Q[q->front];
+ }
+ return x;
 }
-
-int isEmpty(struct queue q) {
-    return q.front==q.rear;
+int isEmpty(struct Queue q)
+{
+ return q.front==q.rear;
 }
-#endif
