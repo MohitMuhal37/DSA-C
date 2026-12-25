@@ -13,12 +13,14 @@ void insert(int key) {
         p = (struct node*)malloc(sizeof(struct node));
         p->data = key;
         p->lchild = p->rchild = NULL;
+        root = p;
+        return;
     }
     while(t != NULL) {
         r=t;
         if(key < p->data) {
             t = t->lchild;
-        }else if(key > p->rchild) {
+        }else if(key > p->data) {
             t = t->rchild;
         }else {
             return;
@@ -34,7 +36,25 @@ void insert(int key) {
     }
 }
 
+void inorder(struct node *p) {
+    if(p) {
+        inorder(p->lchild);
+        printf("%d ", p->data);
+        inorder(p->rchild);
+    }
+}
+
 int main() {
-    
+    insert(10);
+    insert(55);
+    insert(6);
+    insert(33);
+    insert(9);
+    insert(87);
+    insert(41);
+    insert(35);
+    insert(22);
+    inorder(root);
+    printf("\n");
     return 0;
 }
