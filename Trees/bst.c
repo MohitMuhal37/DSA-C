@@ -18,9 +18,9 @@ void insert(int key) {
     }
     while(t != NULL) {
         r=t;
-        if(key < p->data) {
+        if(key < t->data) {
             t = t->lchild;
-        }else if(key > p->data) {
+        }else if(key > t->data) {
             t = t->rchild;
         }else {
             return;
